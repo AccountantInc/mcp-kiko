@@ -1,4 +1,6 @@
-# KikoBooks MCP Server — Roadmap & Architecture Plan
+# KikoBooks MCP Server — Legacy Retirement Roadmap
+
+> **Status: frozen / maintenance-only.** This repository is retained temporarily for existing local users. No new product tools or AI-platform integrations will be added. The supported replacement is the first-party hosted KikoBooks Connector Platform with separate KikoBooks and Accountant.World connectors for ChatGPT, Claude, and Meta Muse.
 
 ## What Is This?
 

@@ -1,6 +1,8 @@
 # KikoBooks MCP Server
 
-A [Model Context Protocol (MCP)](https://modelcontextprotocol.io/) server for [KikoBooks](https://kikobooks.com) — enterprise AI-agentic bookkeeping software. This server enables AI assistants like Claude, GitHub Copilot, and OpenAI-powered agents to interact with your KikoBooks accounting data through natural language.
+> **Legacy / maintenance mode.** Do not use this repository for new ChatGPT, Claude, Meta Muse, or customer deployments. Accountant Inc. is replacing the local npm/stdio/API-key path with the hosted [KikoBooks Connector Platform](https://kikobooks.com). New development belongs in the KikoBooks app repository; this package remains temporarily available for existing local users and security/compatibility fixes only. It will be deprecated and archived after the hosted KikoBooks and Accountant.World connectors pass replacement gates. See [DEPRECATION.md](DEPRECATION.md).
+
+A [Model Context Protocol (MCP)](https://modelcontextprotocol.io/) server for [KikoBooks](https://kikobooks.com). This legacy server lets locally launched MCP clients interact with KikoBooks accounting data through natural language.
 
 > **Building an agent on top of this server?** Read [SKILL.md](SKILL.md) — the operating guide (status-first connect, write-tier approval, read-back verification, never expose secrets).
 >
@@ -42,9 +44,7 @@ A [Model Context Protocol (MCP)](https://modelcontextprotocol.io/) server for [K
 
 ### Supported clients
 
-Any MCP client that can launch a local (stdio) server: Claude Desktop, Claude Code, Cursor, Windsurf,
-VS Code (GitHub Copilot), and others. ChatGPT connectors require a hosted (remote HTTPS) MCP endpoint,
-which KikoBooks does not offer yet.
+Existing local `stdio` clients only. This package is no longer the supported customer onboarding path and is not intended for VS Code, ChatGPT, Claude web, or Meta Muse. Existing users may continue temporarily while the hosted KikoBooks Connector Platform is completed.
 
 ## Setup
 
@@ -89,26 +89,7 @@ Add to your `claude_desktop_config.json`:
 }
 ```
 
-### VS Code (GitHub Copilot)
-
-Add to `.vscode/mcp.json` in your project:
-
-```json
-{
-  "servers": {
-    "kikobooks": {
-      "command": "npx",
-      "args": ["-y", "@agentkiko/kikobooks-mcp-server@latest"],
-      "env": {
-        "KIKOBOOKS_BASE_URL": "https://ai.kikobooks.com",
-        "KIKOBOOKS_API_KEY": "your_api_key_here"
-      }
-    }
-  }
-}
-```
-
-### Claude Code
+### Claude Code (legacy)
 
 ```bash
 claude mcp add kikobooks \

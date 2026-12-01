@@ -7,9 +7,9 @@ kikobooks.com, accountant.world, and agentkiko.com sites).
 
 ## Facts that must stay true
 
-- **Transport:** stdio only. KikoBooks has no hosted (remote HTTPS) MCP endpoint, so ChatGPT
-  connectors are not supported. Supported clients: Claude Desktop, Claude Code, Cursor, Windsurf,
-  VS Code (GitHub Copilot), and other clients that launch local servers.
+- **Lifecycle:** legacy maintenance mode. New connector work belongs in the KikoBooks Connector Platform, not this repository.
+- **Allowed changes:** security fixes, critical compatibility fixes, and retirement/documentation work only. Do not add product tools, new platform adapters, OAuth, UI, or VS Code onboarding here.
+- **Transport:** stdio only and retained temporarily for existing local users. It is not the ChatGPT, Claude web, Meta Muse, or VS Code product path.
 - **Write defaults:** read tools (`get_*`, `search_*`, `list_*`) always load. Write, update, and
   delete tools load **by default**; `KIKOBOOKS_DISABLE_WRITE` / `_UPDATE` / `_DELETE` turn them off.
   Never describe the server as "read-only by default".
